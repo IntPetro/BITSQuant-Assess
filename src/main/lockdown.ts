@@ -21,18 +21,18 @@ const FLICKER_WINDOW = 15000;
 const LONG_ABSENCE = 60000;
 const PROGRAM_SCAN = 15000;
 const CLOCK_TOLERANCE = 30000;
-const system = process.platform === "darwin" ? "meta" : "control";
 // Combinations worth stopping inside the window. What the operating system
 // handles first (Alt+Tab, the Windows key) cannot be stopped from an ordinary
 // program, so leaving is detected, covered and recorded instead.
 export function blockedShortcut(
   input: Pick<Input, "key" | "control" | "meta" | "alt" | "shift">,
+  mac = process.platform === "darwin",
 ) {
   const key = input.key.toLowerCase();
-  const main = system === "meta" ? input.meta : input.control;
+  const main = mac ? input.meta : input.control;
   const label = [
     input.control && "Ctrl",
-    input.meta && (process.platform === "darwin" ? "Cmd" : "Win"),
+    input.meta && (mac ? "Cmd" : "Win"),
     input.alt && "Alt",
     input.shift && "Shift",
     key.length === 1 ? key.toUpperCase() : input.key,

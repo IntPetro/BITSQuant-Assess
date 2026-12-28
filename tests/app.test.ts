@@ -97,15 +97,21 @@ describe("programs", () => {
   });
 });
 describe("shortcuts", () => {
-  const press = (key: string, mods = {}) =>
-    blockedShortcut({
-      key,
-      control: false,
-      meta: false,
-      alt: false,
-      shift: false,
-      ...mods,
-    });
+  const press = (key: string, mods = {}, mac = false) =>
+    blockedShortcut(
+      { key, control: false, meta: false, alt: false, shift: false, ...mods },
+      mac,
+    );
+  it("uses Command on a Mac", () => {
+    for (const key of ["p", "q", "w", "r", "h", "m", "Tab", " "])
+      expect(press(key, { meta: true }, true), key).toBeTruthy();
+    expect(press("p", { meta: true }, true)).toBe("Cmd+P");
+    expect(press("i", { meta: true, alt: true }, true)).toBeTruthy();
+    expect(press("F12", {}, true)).toBe("F12");
+    for (const key of ["a", "c", "v", "x", "z", "Backspace", "ArrowLeft"])
+      expect(press(key, { meta: true }, true), key).toBeNull();
+    expect(press("a", {}, true)).toBeNull();
+  });
   it("blocks ways out and allows typing", () => {
     expect(press("p", { control: true })).toBe("Ctrl+P");
     expect(press("F12")).toBe("F12");
