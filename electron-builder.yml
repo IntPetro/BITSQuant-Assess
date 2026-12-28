@@ -1,0 +1,49 @@
+appId: org.bitsquant.assess
+productName: BITSQuant Assess
+copyright: Quant Club, BITS Pilani
+directories: { output: dist, buildResources: build }
+files: ["out/**", "package.json"]
+asar: true
+protocols: [{ name: BITSQuant assessment link, schemes: [bitsquant] }]
+# Closes the usual ways of attaching to or modifying a packaged Electron app.
+electronFuses:
+  runAsNode: false
+  enableCookieEncryption: true
+  enableNodeOptionsEnvironmentVariable: false
+  enableNodeCliInspectArguments: false
+  enableEmbeddedAsarIntegrityValidation: true
+  onlyLoadAppFromAsar: true
+  # The interface has its own app:// origin and never uses file://.
+  grantFileProtocolExtraPrivileges: false
+win:
+  target: [{ target: nsis, arch: [x64] }]
+  artifactName: BITSQuant-Assess-Windows.${ext}
+nsis:
+  oneClick: true
+  perMachine: false
+  include: build/installer.nsh
+mac:
+  target: [{ target: dmg, arch: [universal] }]
+  artifactName: BITSQuant-Assess-macOS.${ext}
+  category: public.app-category.education
+  minimumSystemVersion: "12.0"
+  hardenedRuntime: true
+  # "-" signs without an Apple account. Replace it with a Developer ID to
+  # remove the warning members see on first launch. See README.md.
+  identity: "-"
+  entitlements: build/entitlements.mac.plist
+  entitlementsInherit: build/entitlements.mac.plist
+  extendInfo:
+    NSCameraUsageDescription: Your camera is recorded during a proctored assessment, after you agree.
+    NSMicrophoneUsageDescription: Your microphone is recorded during a proctored assessment, after you agree.
+    NSScreenCaptureUsageDescription: Your screen is recorded during a proctored assessment, after you agree.
+linux:
+  target: [{ target: deb, arch: [x64] }, { target: AppImage, arch: [x64] }]
+  artifactName: BITSQuant-Assess-Linux.${ext}
+  executableName: bitsquant-assess
+  category: Education
+  syncDesktopName: true
+  maintainer: Quant Club, BITS Pilani <noreply@bitsquant.org>
+
+# The release workflow uploads the files itself.
+publish: null
