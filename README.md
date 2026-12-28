@@ -21,8 +21,8 @@ Development builds register `bitsquant://` and accept links from `http://localho
 GitHub builds every installer, including macOS, which can only be built on a Mac.
 
 1. Put this folder in its own GitHub repository. The installers must be downloadable by members, so make the repository public, or upload the files somewhere else.
-2. Raise `version` in `package.json`, commit, then push a matching tag: `git tag v1.1.1 && git push --tags`.
-3. The Release workflow publishes four files with fixed names. Set `ASSESS_DOWNLOAD_URL` on the website to `https://github.com/OWNER/REPO/releases/latest/download`.
+2. Raise `version` in `package.json`, commit, then push a matching tag: `git tag v1.1.2 && git push --tags`.
+3. The Release workflow checks that each packaged app is complete, opens it on Windows and macOS, then publishes four files with fixed names. Set `ASSESS_DOWNLOAD_URL` on the website to `https://github.com/OWNER/REPO/releases/latest/download`.
 
 When a release contains a fix everyone needs, raise `MIN_APP_VERSION` in the website's `src/domains/secure-app.ts`. Older copies are then asked to update.
 

@@ -1,7 +1,7 @@
 {
   "name": "bitsquant-assess",
   "productName": "BITSQuant Assess",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "description": "Proctored assessments for the Quant Club at BITS Pilani",
   "homepage": "https://bitsquant.org",
   "author": {
@@ -18,12 +18,13 @@
     "build": "electron-vite build",
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",
-    "format": "prettier --write src tests *.json *.ts *.mjs *.yml",
+    "format": "prettier --write src tests scripts *.json *.ts *.mjs *.yml",
     "test": "vitest run",
     "check": "npm run typecheck && npm run lint && npm test",
     "dist:win": "npm run build && electron-builder --win --publish never",
     "dist:mac": "npm run build && electron-builder --mac --publish never",
-    "dist:linux": "npm run build && electron-builder --linux --publish never"
+    "dist:linux": "npm run build && electron-builder --linux --publish never",
+    "check:build": "node scripts/check-build.mjs"
   },
   "devDependencies": {
     "@mediapipe/tasks-vision": "1.5.0",
@@ -52,10 +53,25 @@
     "tar": "^8.0.2",
     "app-builder-lib": {
       "minimatch": "^11.0.22",
-      "semver": "^7.8.6"
+      "semver": "^7.8.6",
+      "glob": {
+        "minimatch": "^3.1.5"
+      },
+      "dir-compare": {
+        "minimatch": "^3.1.5"
+      }
     },
     "@electron/universal": {
-      "minimatch": "^11.0.22"
+      "minimatch": "^11.0.22",
+      "glob": {
+        "minimatch": "^3.1.5"
+      },
+      "dir-compare": {
+        "minimatch": "^3.1.5"
+      }
+    },
+    "glob": {
+      "minimatch": "^3.1.5"
     }
   }
 }
